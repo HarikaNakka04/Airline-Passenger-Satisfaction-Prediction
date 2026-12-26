@@ -1,9 +1,23 @@
 import streamlit as st
 import pandas as pd
 import joblib
+import os
 
-# Load saved model
-model = joblib.load("models/airline_satisfaction_model.pkl")
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+MODEL_PATH = os.path.join(
+    BASE_DIR,
+    "models",
+    "airline_satisfaction_model.pkl"
+)
+
+if not os.path.exists(MODEL_PATH):
+    st.error(f"Model file not found: {MODEL_PATH}")
+    st.stop()
+
+model = joblib.load(MODEL_PATH)
+# # Load saved model
+# model = joblib.load("models/airline_satisfaction_model.pkl")
 
 st.set_page_config(
     page_title="Airline Passenger Satisfaction",
